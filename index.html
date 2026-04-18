@@ -1,0 +1,833 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title> Punith Ramesh CS Lecture </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3a8a;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --border: #e2e8f0;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --shadow-md: 0 8px 20px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f1f5f9 0%, #e6edf7 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 24px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            background: linear-gradient(135deg, var(--primary), #2563eb);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            font-weight: 800;
+        }
+
+        header p {
+            color: var(--text-light);
+            font-weight: 500;
+            margin-top: 6px;
+        }
+
+        .dashboard-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .form-card {
+            background: var(--bg-white);
+            border-radius: 28px;
+            padding: 28px 32px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+        }
+
+        .form-card h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 24px;
+            border-left: 5px solid var(--accent);
+            padding-left: 18px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text-light);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            background: var(--bg-light);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            border-radius: 20px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(100deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.25s;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 18px -8px rgba(30,58,138,0.4);
+        }
+
+        .records-card {
+            background: var(--bg-white);
+            border-radius: 28px;
+            padding: 20px 0 28px 0;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .records-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 0 28px 20px 28px;
+            border-bottom: 2px solid var(--border);
+            gap: 16px;
+        }
+
+        .title-section h2 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-buttons-header {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-section {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #f1f5f9;
+            padding: 6px 18px;
+            border-radius: 60px;
+            flex-wrap: wrap;
+        }
+
+        .filter-section label {
+            margin-bottom: 0;
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            text-transform: none;
+            font-weight: 600;
+        }
+
+        #courseFilter {
+            width: auto;
+            min-width: 140px;
+            padding: 8px 16px;
+            border-radius: 40px;
+            background: white;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn-view, .btn-export {
+            border: none;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-view {
+            background: var(--accent);
+            color: white;
+        }
+        .btn-view:hover {
+            background: #e67e22;
+            transform: scale(0.97);
+        }
+
+        .btn-export {
+            background: #10b981;
+            color: white;
+        }
+        .btn-export:hover {
+            background: #059669;
+            transform: scale(0.97);
+        }
+
+        .badge-filter-active {
+            background: #e2e8f0;
+            color: #1e293b;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            padding: 0 8px;
+            transition: all 0.2s;
+        }
+
+        .lecture-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 700px;
+        }
+
+        .lecture-table th {
+            text-align: left;
+            padding: 18px 16px;
+            background-color: #f1f5f9;
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .lecture-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+            background-color: white;
+        }
+
+        .lecture-table tr:hover td {
+            background-color: #fefce8;
+        }
+
+        .topics-cell {
+            max-width: 380px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.45;
+        }
+
+        .class-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .badge-science {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-commerce {
+            background: #fed7aa;
+            color: #9b4a0b;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-start;
+        }
+
+        .btn-icon {
+            background: #eef2ff;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary-dark);
+        }
+
+        .btn-icon:hover {
+            background: #c7d2fe;
+            transform: scale(0.97);
+        }
+
+        .no-records {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .status-message {
+            margin-bottom: 20px;
+            padding: 12px 18px;
+            border-radius: 60px;
+            background: #f0fdf4;
+            color: #166534;
+            font-weight: 500;
+            display: none;
+            animation: fadeSlide 0.25s ease;
+        }
+
+        .status-message.show {
+            display: block;
+        }
+
+        .status-message.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .hidden-table {
+            display: none;
+        }
+
+        .info-placeholder {
+            text-align: center;
+            padding: 40px 20px;
+            background: #f8fafc;
+            border-radius: 24px;
+            margin: 12px;
+            color: var(--text-light);
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 720px) {
+            .form-card {
+                padding: 20px;
+            }
+            .records-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filter-section {
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📖 Lecture Tracker </h1>
+           </header>
+
+    <div class="dashboard-grid">
+        <!-- ADD / EDIT FORM -->
+        <div class="form-card">
+            <h2>✍️ <span id="formTitle">Add New Lecture</span></h2>
+            <div class="status-message" id="statusMsg"></div>
+            <form id="lectureForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>📅 Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>👥 Class</label>
+                        <select id="classSelect" required>
+                            <option value="">-- Select --</option>
+                            <option value="Science">🔬 Science</option>
+                            <option value="Commerce">📊 Commerce</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>📖 Topics Covered</label>
+                    <textarea id="topics" rows="3" placeholder="e.g., Arrays & Big-O, Recursion basics, Sorting algorithms" required></textarea>
+                </div>
+                <div class="form-row">
+                    <button type="submit" class="btn-primary" id="submitBtn">➕ Add Lecture Record</button>
+                </div>
+                <div class="form-row" id="editCancelRow" style="display: none;">
+                    <button type="button" id="cancelEditBtn" class="btn-primary" style="background: #6c757d; box-shadow: none;">✖️ Cancel Edit</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- RECORDS SECTION with VIEW + EXPORT (data is never cleared) -->
+        <div class="records-card">
+            <div class="records-header">
+                <div class="title-section">
+                    <h2>📋 Lecture Log · <span style="font-size: 0.9rem;">click view to show</span></h2>
+                </div>
+                <div class="action-buttons-header">
+                    <div class="filter-section">
+                        <label>🎓 Filter by course:</label>
+                        <select id="courseFilter">
+                            <option value="all">📚 All Courses</option>
+                            <option value="Science">🔬 Science</option>
+                            <option value="Commerce">📊 Commerce</option>
+                        </select>
+                        <button id="viewRecordsBtn" class="btn-view">👁️ View Records</button>
+                        <button id="exportExcelBtn" class="btn-export">📎 Export to Excel</button>
+                        <span id="filterBadge" class="badge-filter-active"> not viewed yet </span>
+                    </div>
+                </div>
+            </div>
+            <div id="recordsContainer" style="min-height: 200px;">
+                <div class="info-placeholder" id="clickPrompt">
+                    ⚡ Click "View Records" to load lectures based on selected course filter.<br>
+                    ➕ After adding/editing, click "View Records" again to refresh the table.<br>
+                    💾 Your data is automatically saved — nothing is ever deleted unless you manually clear browser storage.
+                </div>
+                <div id="tableWrapper" class="table-wrapper hidden-table">
+                    <table class="lecture-table" id="recordsTable">
+                        <thead>
+                            <tr><th>📅 Date</th><th>📆 Day</th><th>👥 Class</th><th>📖 Topics Covered</th><th>⚙️ Actions</th></tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr><td colspan="5" class="no-records">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- STORAGE & STATE (NO DATA DELETION) ----------
+    const STORAGE_KEY = 'lectureTracker_PreserveData';
+    let records = [];
+    let editMode = false;
+    let editId = null;
+    let currentFilter = 'all';
+    let isTableViewVisible = false;
+
+    // DOM elements
+    const form = document.getElementById('lectureForm');
+    const dateInput = document.getElementById('date');
+    const classSelect = document.getElementById('classSelect');
+    const topicsTextarea = document.getElementById('topics');
+    const submitBtn = document.getElementById('submitBtn');
+    const cancelEditRow = document.getElementById('editCancelRow');
+    const formTitleSpan = document.getElementById('formTitle');
+    const tableBody = document.getElementById('tableBody');
+    const statusMsgDiv = document.getElementById('statusMsg');
+    const courseFilterSelect = document.getElementById('courseFilter');
+    const filterBadge = document.getElementById('filterBadge');
+    const viewRecordsBtn = document.getElementById('viewRecordsBtn');
+    const exportExcelBtn = document.getElementById('exportExcelBtn');
+    const tableWrapper = document.getElementById('tableWrapper');
+    const clickPromptDiv = document.getElementById('clickPrompt');
+
+    // Helper: today's date
+    function getTodayStr() {
+        return new Date().toISOString().split('T')[0];
+    }
+    dateInput.value = getTodayStr();
+
+    function getDayName(dateString) {
+        const date = new Date(dateString + 'T12:00:00');
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        return days[date.getDay()];
+    }
+
+    function formatDisplayDate(dateString) {
+        const date = new Date(dateString + 'T12:00:00');
+        return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function showMessage(text, type = 'success') {
+        statusMsgDiv.textContent = text;
+        statusMsgDiv.className = `status-message show ${type}`;
+        setTimeout(() => {
+            statusMsgDiv.classList.remove('show');
+        }, 2800);
+    }
+
+    // Load existing data from localStorage (NO CLEARING)
+    function loadRecords() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+            records = JSON.parse(stored);
+        } else {
+            records = [];
+        }
+        // ensure day field for old records
+        records.forEach(rec => { if (!rec.day) rec.day = getDayName(rec.date); });
+        records.sort((a,b) => new Date(b.date) - new Date(a.date));
+    }
+
+    // Save to localStorage and optionally refresh visible table
+    function saveRecordsAndRefresh() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        if (isTableViewVisible) {
+            renderTableView();
+        } else {
+            updateFilterBadgeText();
+        }
+        resetForm();
+    }
+
+    // Get filtered records based on current filter
+    function getFilteredRecords() {
+        if (currentFilter === 'all') return [...records];
+        return records.filter(rec => rec.class === currentFilter);
+    }
+
+    function updateFilterBadgeText() {
+        if (currentFilter === 'all') {
+            filterBadge.innerText = '📚 filter: all courses';
+            filterBadge.style.background = '#e2e8f0';
+            filterBadge.style.color = '#1e293b';
+        } else {
+            filterBadge.innerText = `🎯 filter: ${currentFilter}`;
+            filterBadge.style.background = currentFilter === 'Science' ? '#d1fae5' : '#fed7aa';
+            filterBadge.style.color = currentFilter === 'Science' ? '#065f46' : '#9b4a0b';
+        }
+    }
+
+    // Render table (exactly what is displayed on webpage)
+    function renderTableView() {
+        const filtered = getFilteredRecords();
+        updateFilterBadgeText();
+        
+        if (!filtered.length) {
+            let emptyMsg = `📭 No lectures yet for ${currentFilter === 'all' ? 'any course' : currentFilter}. Add lectures or change filter.`;
+            tableBody.innerHTML = `<tr><td colspan="5" class="no-records">${emptyMsg}</td></tr>`;
+            return;
+        }
+        
+        filtered.sort((a,b) => new Date(b.date) - new Date(a.date));
+        
+        let html = '';
+        for (let rec of filtered) {
+            const displayDate = formatDisplayDate(rec.date);
+            const dayName = rec.day || getDayName(rec.date);
+            const classValue = rec.class;
+            const topicsText = rec.topics || '';
+            const badgeClass = classValue === 'Science' ? 'badge-science' : 'badge-commerce';
+            
+            html += `
+                <tr data-id="${rec.id}">
+                    <td style="font-weight: 500;">${escapeHtml(displayDate)}</td>
+                    <td>${escapeHtml(dayName)}</td>
+                    <td><span class="class-badge ${badgeClass}">${escapeHtml(classValue)}</span></td>
+                    <td class="topics-cell">${escapeHtml(topicsText).replace(/\n/g, '<br>')}</td>
+                    <td class="action-buttons">
+                        <button class="btn-icon" data-action="edit" data-id="${rec.id}">✏️ Edit</button>
+                    </td>
+                </tr>
+            `;
+        }
+        tableBody.innerHTML = html;
+        
+        // Attach edit listeners
+        document.querySelectorAll('[data-action="edit"]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = parseInt(btn.getAttribute('data-id'));
+                startEditRecord(id);
+            });
+        });
+    }
+    
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    // Export to Excel (CSV) - EXACT same format as displayed in table
+    function exportToExcel() {
+        if (!isTableViewVisible) {
+            showMessage('⚠️ Please click "View Records" first to load the data, then export.', 'error');
+            return;
+        }
+        
+        const filtered = getFilteredRecords();
+        if (filtered.length === 0) {
+            showMessage('❌ No records to export for the current filter.', 'error');
+            return;
+        }
+        
+        // Sort same as table display
+        const sorted = [...filtered].sort((a,b) => new Date(b.date) - new Date(a.date));
+        
+        // Prepare CSV content with headers exactly matching table columns
+        const headers = ['Date', 'Day', 'Class', 'Topics Covered'];
+        const rows = sorted.map(rec => {
+            const displayDate = formatDisplayDate(rec.date);
+            const dayName = rec.day || getDayName(rec.date);
+            let topicsPlain = rec.topics || '';
+            topicsPlain = topicsPlain.replace(/\n/g, ' | ');
+            return [displayDate, dayName, rec.class, topicsPlain];
+        });
+        
+        // Build CSV string
+        let csvContent = headers.join(',') + '\n';
+        rows.forEach(row => {
+            const escapedRow = row.map(cell => {
+                if (typeof cell === 'string' && (cell.includes(',') || cell.includes('"') || cell.includes('\n'))) {
+                    return `"${cell.replace(/"/g, '""')}"`;
+                }
+                return cell;
+            }).join(',');
+            csvContent += escapedRow + '\n';
+        });
+        
+        // Create download link
+        const blob = new Blob(["\uFEFF" + csvContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.href = url;
+        const filterSuffix = currentFilter === 'all' ? 'all_courses' : currentFilter;
+        link.setAttribute('download', `lecture_records_${filterSuffix}_${new Date().toISOString().slice(0,19)}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        
+        showMessage(`📎 Exported ${sorted.length} records as Excel-ready CSV (filter: ${currentFilter === 'all' ? 'All Courses' : currentFilter})`, 'success');
+    }
+    
+    // Show table when view clicked
+    function onViewRecords() {
+        tableWrapper.classList.remove('hidden-table');
+        if (clickPromptDiv) clickPromptDiv.style.display = 'none';
+        isTableViewVisible = true;
+        renderTableView();
+        showMessage(`📋 Showing lectures (filter: ${currentFilter === 'all' ? 'all courses' : currentFilter})`, 'success');
+    }
+    
+    // Start edit mode
+    function startEditRecord(id) {
+        const record = records.find(rec => rec.id === id);
+        if (!record) return;
+        
+        editMode = true;
+        editId = id;
+        dateInput.value = record.date;
+        classSelect.value = record.class;
+        topicsTextarea.value = record.topics;
+        
+        formTitleSpan.innerText = '✏️ Edit Lecture';
+        submitBtn.innerText = '💾 Update Lecture';
+        cancelEditRow.style.display = 'flex';
+        
+        document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showMessage(`✏️ Editing lecture from ${formatDisplayDate(record.date)}.`, 'success');
+    }
+    
+    function cancelEdit() {
+        resetForm();
+        showMessage('Edit cancelled.', 'success');
+    }
+    
+    function resetForm() {
+        editMode = false;
+        editId = null;
+        dateInput.value = getTodayStr();
+        classSelect.value = '';
+        topicsTextarea.value = '';
+        formTitleSpan.innerText = 'Add New Lecture';
+        submitBtn.innerText = '➕ Add Lecture Record';
+        cancelEditRow.style.display = 'none';
+    }
+    
+    // Handle form submit (add or update)
+    function handleFormSubmit(e) {
+        e.preventDefault();
+        
+        const date = dateInput.value.trim();
+        const selectedClass = classSelect.value;
+        const topicsRaw = topicsTextarea.value.trim();
+        
+        if (!date) {
+            showMessage('❌ Please select a date.', 'error');
+            return;
+        }
+        if (!selectedClass) {
+            showMessage('❌ Choose class (Science or Commerce).', 'error');
+            return;
+        }
+        if (!topicsRaw) {
+            showMessage('❌ Topics cannot be empty.', 'error');
+            return;
+        }
+        
+        const day = getDayName(date);
+        
+        if (editMode && editId !== null) {
+            const index = records.findIndex(rec => rec.id === editId);
+            if (index !== -1) {
+                records[index] = {
+                    ...records[index],
+                    date: date,
+                    day: day,
+                    class: selectedClass,
+                    topics: topicsRaw
+                };
+                records.sort((a,b) => new Date(b.date) - new Date(a.date));
+                saveRecordsAndRefresh();
+                showMessage(`✏️ Lecture updated successfully!`, 'success');
+                resetForm();
+            } else {
+                showMessage(`Error: record not found.`, 'error');
+                resetForm();
+            }
+        } else {
+            // Add new record
+            const newRecord = {
+                id: Date.now(),
+                date: date,
+                day: day,
+                class: selectedClass,
+                topics: topicsRaw
+            };
+            records.push(newRecord);
+            records.sort((a,b) => new Date(b.date) - new Date(a.date));
+            saveRecordsAndRefresh();
+            showMessage(`✅ New lecture added (${formatDisplayDate(date)}).`, 'success');
+            dateInput.value = getTodayStr();
+            classSelect.value = '';
+            topicsTextarea.value = '';
+        }
+    }
+    
+    // When filter changes: if table visible, re-render; else just update badge
+    function onFilterChange() {
+        currentFilter = courseFilterSelect.value;
+        updateFilterBadgeText();
+        if (isTableViewVisible) {
+            renderTableView();
+            showMessage(`Filter changed to ${currentFilter === 'all' ? 'all courses' : currentFilter}. Records updated.`, 'success');
+        } else {
+            if (clickPromptDiv) clickPromptDiv.style.display = 'block';
+            tableWrapper.classList.add('hidden-table');
+            showMessage(`Filter set to ${currentFilter === 'all' ? 'all courses' : currentFilter}. Click "View Records" to see results.`, 'success');
+        }
+    }
+    
+    // Event listeners
+    form.addEventListener('submit', handleFormSubmit);
+    const cancelBtn = document.getElementById('cancelEditBtn');
+    if (cancelBtn) cancelBtn.addEventListener('click', () => cancelEdit());
+    courseFilterSelect.addEventListener('change', onFilterChange);
+    viewRecordsBtn.addEventListener('click', onViewRecords);
+    exportExcelBtn.addEventListener('click', exportToExcel);
+    
+    // INITIALIZE: load existing data (preserve everything) - NO DELETION
+    loadRecords();
+    
+    // Initial UI state: table hidden, prompt visible
+    tableWrapper.classList.add('hidden-table');
+    if (clickPromptDiv) clickPromptDiv.style.display = 'block';
+    isTableViewVisible = false;
+    updateFilterBadgeText();
+    
+    // Show a welcome message with current record count
+    const recordCount = records.length;
+    if (recordCount > 0) {
+        showMessage(`📚 Loaded ${recordCount} existing lecture record(s). Click "View Records" to see them.`, 'success');
+    } else {
+        showMessage(`✨ Welcome! Add your first lecture above.`, 'success');
+    }
+</script>
+</body>
+</html>
+```
